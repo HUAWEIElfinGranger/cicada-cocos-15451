@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="data:,"><title>暮雨甲斗场</title>
+<style>
+*{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;background:#100e20;color:#ffe7bc;font:600 16px "Microsoft YaHei",sans-serif;touch-action:none;user-select:none}
+body{display:flex;align-items:center;justify-content:center}
+main{width:min(100vw,calc(200dvh - 156px),1260px);margin:auto}
+#Cocos2dGameContainer{width:100%!important;height:auto!important;margin:0!important}canvas{display:block;width:100%!important;height:auto!important;touch-action:none;outline:none}
+nav{display:flex;justify-content:center;gap:6px;padding:8px 4px;background:#100e20}
+button{font:inherit;color:inherit;background:#2c213e;border:1px solid #715071;border-radius:6px;flex:1.05;height:54px;touch-action:none;cursor:pointer;min-width:0;font-size:clamp(13px,1.55vw,20px);-webkit-tap-highlight-color:transparent}
+button:nth-child(4),button:nth-child(5){color:#87f3db}button:nth-child(6){color:#ffb65e}
+button[data-k=go]{background:#ffcc77;color:#251431;border:none;flex:1.6}
+button.on,button:active{color:#170e2a;background:#f2d985}button:hover{border-color:#ffd277}small{font-size:.72em;display:block;opacity:.82}
+aside{display:none;text-align:center;color:#b196c8;font-size:14px;line-height:1.85;margin:12px 9px}
+@media(orientation:portrait){main{width:100vw}nav{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:9px 4px}button{font-size:16px;height:58px}aside{display:block}}
+@media(max-height:490px) and (orientation:landscape){main{width:min(100vw,calc(200dvh - 128px))}button{height:46px}nav{gap:3px}}
+</style>
+<main>
+<canvas width="1080" height="540" id="arena" tabindex="0" aria-label="双甲虫对战"></canvas>
+<nav><button data-k="left"><span>向左</span><small>A</small></button><button data-k="right"><span>向右</span><small>D</small></button><button data-k="jump"><span>跃起</span><small>W</small></button><button data-k="jab"><span>斩击</span><small>J</small></button><button data-k="guard"><span>弹反</span><small>K</small></button><button data-k="burst"><span>破甲</span><small>L</small></button><button data-k="pause"><span>暂停</span><small>P</small></button><button data-k="go"><span>开战</span><small>Enter</small></button></nav>
+<aside>弧光刺可弹反，低扫要跳起，冲撞只认精准弹反。<br>积攒两格光能后，按破甲发动突刺。<br>横屏有更大的视野。</aside>
+<output id="telemetry" hidden></output></main>
+<script>document.ccConfig={debugMode:0,noCache:false,showFPS:false,frameRate:60,renderMode:1,id:"arena",modules:[],jsList:[]};</script>
+<script src="../vendor/cocos.js"></script>
+<script src="../art.js"></script>
+<script src="rules.js"></script>
+<script src="../arena.js"></script></html>
